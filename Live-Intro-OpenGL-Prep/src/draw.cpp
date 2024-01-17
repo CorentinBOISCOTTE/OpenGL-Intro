@@ -5,13 +5,77 @@ constexpr float PI = 3.14159265359;
 
 // Draw triangle with vertices at (-0.5, -0.5), (0.5, -0.5), (0.0, 0.5)
 void draw::drawTriangle()
-{}
+{
+	glBegin(GL_TRIANGLES);
+	glColor3f(0.75f, 0.25f, 0.5f);
+	glVertex2f(-0.5f, -0.5f);
+	glVertex2f(0.5f, -0.5f);
+	glVertex2f(0.f, 0.5f);
+	glEnd();
+}
 // Draw quad centered (halfSize = 0.5)
 void draw::drawQuad(float halfSize)
-{}
+{
+	glBegin(GL_QUADS);
+	glColor3f(0.4f, 0.8f, 0.1f);
+	glVertex2f(-halfSize, -halfSize);
+	glVertex2f(-halfSize, halfSize);
+	glVertex2f(halfSize, halfSize);
+	glVertex2f(halfSize, -halfSize);
+	glEnd();
+}
 // Draw a cube (res = number of subdivision on each axes)
 void draw::drawCube(float resolutionX, float resolutionY, float resolutionZ)
-{}
+{
+	glBegin(GL_QUADS);
+	glColor3f(1.f, 1.f, 1.f);
+	glVertex3f(-resolutionX, -resolutionY, 0.f);
+	glVertex3f(-resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, -resolutionY, 0.f);
+	glEnd();
+
+	glBegin(GL_QUADS);
+	glColor3f(1.f, 0.f, 0.f);
+	glVertex3f(-resolutionX, -resolutionY, 0.f);
+	glVertex3f(-resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, -resolutionY, 0.f);
+	glEnd();
+
+	glBegin(GL_QUADS);
+	glColor3f(0.f, 1.f, 0.f);
+	glVertex3f(-resolutionX, -resolutionY, 0.f);
+	glVertex3f(-resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, -resolutionY, 0.f);
+	glEnd();
+
+	glBegin(GL_QUADS);
+	glColor3f(0.f, 0.f, 1.f);
+	glVertex3f(-resolutionX, -resolutionY, 0.f);
+	glVertex3f(-resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, -resolutionY, 0.f);
+	glEnd();
+
+	glBegin(GL_QUADS);
+	glColor3f(0.668f, 0.332f, 0.f);
+	glVertex3f(-resolutionX, -resolutionY, 0.f);
+	glVertex3f(-resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, -resolutionY, 0.f);
+	glEnd();
+
+	glBegin(GL_QUADS);
+	glColor3f(0.6f, 1.f, 0.5f);
+	glVertex3f(-resolutionX, -resolutionY, 0.f);
+	glVertex3f(-resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, resolutionY, 0.f);
+	glVertex3f(resolutionX, -resolutionY, 0.f);
+	glEnd();
+
+}
 // Draw sphere (longitudes, lattitudes)
 void draw::drawSphere(int longitudeResolution, int latitudeResolution)
 {}

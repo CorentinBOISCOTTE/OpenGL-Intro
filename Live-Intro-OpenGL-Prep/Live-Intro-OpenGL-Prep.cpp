@@ -44,6 +44,15 @@ void display() {
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
     
+    //draw::drawTriangle();
+    //draw::drawQuad();
+    draw::drawCube(0.5f, 0.5f, 0.5f);
+    //draw::drawSphere();
+    //draw::drawPointSphere();
+    //draw::drawCone();
+    //draw::drawGizmo();
+    
+    
     //Utils function
     /*
     glTranslatef();
