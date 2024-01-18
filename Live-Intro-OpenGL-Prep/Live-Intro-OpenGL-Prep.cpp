@@ -6,6 +6,7 @@
 #include "src/draw.hpp"
 
 void display();
+void Reshape(int w, int h);
 void timer(int value) {
     glutPostRedisplay();
     glutTimerFunc(25, timer, 0);
@@ -27,6 +28,7 @@ int main(int argc, char *argv[])
 
     glutCreateWindow("My GLUT Window");
     glClearColor(0.2f, 0.2f, 0.2f,1.f);
+    glutReshapeFunc(Reshape);
     glutDisplayFunc(display);
     glutTimerFunc(25, timer, 0);
     glutPostRedisplay();
@@ -41,8 +43,11 @@ void display() {
     float time = glutGet(GLUT_ELAPSED_TIME);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    glMatrixMode(GL_MODELVIEW);
-    glLoadIdentity();
+    glRotatef(time * 0.02f, 0, 1, 0);
+    glRotatef(time * 0.03f, 1, 0, 0);
+    glRotatef(time * 0.02f, 0, 0, 1);
+
+    //glScalef(0.5f, 0.5f, 0.5f);
     
     //draw::drawTriangle();
     //draw::drawQuad();
@@ -52,7 +57,6 @@ void display() {
     //draw::drawCone();
     //draw::drawGizmo();
     
-    
     //Utils function
     /*
     glTranslatef();
@@ -60,11 +64,19 @@ void display() {
     glScalef();
     */
     //Don t forget to push
-    glPushMatrix();
     
     
     glFlush();
     
+}
+
+void Reshape(int w, int h)
+{
+    glViewport(0, 0, w, h);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluPerspective(45, w / h, 0.1, 100);
+    glPushMatrix();
 }
 
 // Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage

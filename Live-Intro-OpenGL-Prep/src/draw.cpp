@@ -29,50 +29,40 @@ void draw::drawCube(float resolutionX, float resolutionY, float resolutionZ)
 {
 	glBegin(GL_QUADS);
 	glColor3f(1.f, 1.f, 1.f);
-	glVertex3f(-resolutionX, -resolutionY, 0.f);
-	glVertex3f(-resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, -resolutionY, 0.f);
-	glEnd();
-
-	glBegin(GL_QUADS);
+	glVertex3f(-resolutionX, -resolutionY, resolutionZ);
+	glVertex3f(-resolutionX, resolutionY, resolutionZ);
+	glVertex3f(resolutionX, resolutionY, resolutionZ);
+	glVertex3f(resolutionX, -resolutionY, resolutionZ);
+	
 	glColor3f(1.f, 0.f, 0.f);
-	glVertex3f(-resolutionX, -resolutionY, 0.f);
-	glVertex3f(-resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, -resolutionY, 0.f);
-	glEnd();
+	glVertex3f(resolutionX, -resolutionY, -resolutionZ);
+	glVertex3f(resolutionX, -resolutionY, resolutionZ);
+	glVertex3f(resolutionX, resolutionY, resolutionZ);
+	glVertex3f(resolutionX, resolutionY, -resolutionZ);
 
-	glBegin(GL_QUADS);
-	glColor3f(0.f, 1.f, 0.f);
-	glVertex3f(-resolutionX, -resolutionY, 0.f);
-	glVertex3f(-resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, -resolutionY, 0.f);
-	glEnd();
-
-	glBegin(GL_QUADS);
 	glColor3f(0.f, 0.f, 1.f);
-	glVertex3f(-resolutionX, -resolutionY, 0.f);
-	glVertex3f(-resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, -resolutionY, 0.f);
-	glEnd();
+	glVertex3f(-resolutionX, resolutionY, resolutionZ);
+	glVertex3f(resolutionX, resolutionY, resolutionZ);
+	glVertex3f(resolutionX, resolutionY, -resolutionZ);
+	glVertex3f(-resolutionX, resolutionY, -resolutionZ); 
+	
+	glColor3f(0.f, 1.f, 0.f);
+	glVertex3f(-resolutionX, -resolutionY, resolutionZ);
+	glVertex3f(-resolutionX, -resolutionY, -resolutionZ);
+	glVertex3f(resolutionX, -resolutionY, -resolutionZ);
+	glVertex3f(resolutionX, -resolutionY, resolutionZ);
 
-	glBegin(GL_QUADS);
 	glColor3f(0.668f, 0.332f, 0.f);
-	glVertex3f(-resolutionX, -resolutionY, 0.f);
-	glVertex3f(-resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, -resolutionY, 0.f);
-	glEnd();
+	glVertex3f(-resolutionX, -resolutionY, resolutionZ);
+	glVertex3f(-resolutionX, resolutionY, resolutionZ);
+	glVertex3f(-resolutionX, resolutionY, -resolutionZ);
+	glVertex3f(-resolutionX, -resolutionY, -resolutionZ);
 
-	glBegin(GL_QUADS);
-	glColor3f(0.6f, 1.f, 0.5f);
-	glVertex3f(-resolutionX, -resolutionY, 0.f);
-	glVertex3f(-resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, resolutionY, 0.f);
-	glVertex3f(resolutionX, -resolutionY, 0.f);
+	glColor3f(1.f, 1.f, 0.f);
+	glVertex3f(-resolutionX, -resolutionY, -resolutionZ);
+	glVertex3f(-resolutionX, resolutionY, -resolutionZ);
+	glVertex3f(resolutionX, resolutionY, -resolutionZ);
+	glVertex3f(resolutionX, -resolutionY, -resolutionZ);
 	glEnd();
 
 }
