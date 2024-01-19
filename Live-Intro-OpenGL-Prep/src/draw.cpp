@@ -168,7 +168,7 @@ void draw::drawCone(int res)
 	for (int i = 0; i < res; i++)
 	{
 		glColor3f(1.f, 0.6f, 0.072f);
-		glVertex3f(top, top, top);
+		glVertex3f(top, 1, top);
 		glColor3f(1.f, 1.f, 0.f);
 		glVertex3f(radius * cosf(angle) + radius, 0.f, radius * sinf(angle) + radius);
 		glColor3f(1.f, 0.f, 0.f);
