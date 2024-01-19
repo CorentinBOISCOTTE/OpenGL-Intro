@@ -27,6 +27,16 @@ void draw::drawQuad(float halfSize)
 // Draw a cube (res = number of subdivision on each axes)
 void draw::drawCube(float resolutionX, float resolutionY, float resolutionZ)
 {
+	float time = glutGet(GLUT_ELAPSED_TIME);
+
+	glMatrixMode(GL_MODELVIEW);
+	glLoadIdentity();
+	glRotatef(time * 0.02f, 0, 1, 0.1);
+	glRotatef(time * 0.03f, 0, 0, 1);
+	glRotatef(time * 0.02f, 1, 0, 0.1);
+
+	glMatrixMode(GL_PROJECTION);
+
 	glBegin(GL_QUADS);
 	glColor3f(1.f, 1.f, 1.f);
 	glVertex3f(-resolutionX, -resolutionY, resolutionZ);
@@ -52,7 +62,7 @@ void draw::drawCube(float resolutionX, float resolutionY, float resolutionZ)
 	glVertex3f(resolutionX, -resolutionY, -resolutionZ);
 	glVertex3f(resolutionX, -resolutionY, resolutionZ);
 
-	glColor3f(0.668f, 0.332f, 0.f);
+	glColor3f(1.f, 0.6f, 0.072f);
 	glVertex3f(-resolutionX, -resolutionY, resolutionZ);
 	glVertex3f(-resolutionX, resolutionY, resolutionZ);
 	glVertex3f(-resolutionX, resolutionY, -resolutionZ);

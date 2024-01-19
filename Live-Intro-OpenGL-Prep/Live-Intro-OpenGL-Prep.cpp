@@ -27,8 +27,9 @@ int main(int argc, char *argv[])
     glViewport(0, 0, width, height);
 
     glutCreateWindow("My GLUT Window");
+    glEnable(GL_DEPTH_TEST);
     glClearColor(0.2f, 0.2f, 0.2f,1.f);
-    glutReshapeFunc(Reshape);
+    //glutReshapeFunc(Reshape);
     glutDisplayFunc(display);
     glutTimerFunc(25, timer, 0);
     glutPostRedisplay();
@@ -41,11 +42,10 @@ int main(int argc, char *argv[])
 
 void display() {
     float time = glutGet(GLUT_ELAPSED_TIME);
-    glClear(GL_COLOR_BUFFER_BIT);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    glRotatef(time * 0.02f, 0, 1, 0);
-    glRotatef(time * 0.03f, 1, 0, 0);
-    glRotatef(time * 0.02f, 0, 0, 1);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
 
     //glScalef(0.5f, 0.5f, 0.5f);
     
