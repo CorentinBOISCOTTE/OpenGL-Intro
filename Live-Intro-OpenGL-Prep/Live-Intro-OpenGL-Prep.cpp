@@ -51,10 +51,10 @@ void display() {
     
     //draw::drawTriangle();
     //draw::drawQuad();
-    draw::drawCube(0.5f, 0.5f, 0.5f);
-    //draw::drawSphere();
-    //draw::drawPointSphere();
-    //draw::drawCone();
+    //draw::drawCube(0.5f, 0.5f, 0.5f);
+    //draw::drawSphere(100, 100);
+    //draw::drawPointSphere(100, 100);
+    draw::drawCone(30);
     //draw::drawGizmo();
     
     //Utils function
