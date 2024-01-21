@@ -27,14 +27,6 @@ void draw::drawQuad(float halfSize)
 // Draw a cube (res = number of subdivision on each axes)
 void draw::drawCube(float resolutionX, float resolutionY, float resolutionZ)
 {
-	float time = glutGet(GLUT_ELAPSED_TIME);
-
-	glMatrixMode(GL_MODELVIEW);
-	glLoadIdentity();
-	glRotatef(time * 0.02f, 0, 1, 0.1);
-	glRotatef(time * 0.03f, 0, 0, 1);
-	glRotatef(time * 0.02f, 1, 0, 0.1);
-
 	glMatrixMode(GL_PROJECTION);
 
 	glBegin(GL_QUADS);
@@ -79,14 +71,6 @@ void draw::drawCube(float resolutionX, float resolutionY, float resolutionZ)
 // Draw sphere (longitudes, lattitudes)
 void draw::drawSphere(int longitudeResolution, int latitudeResolution)
 {
-	float time = glutGet(GLUT_ELAPSED_TIME);
-
-	glMatrixMode(GL_MODELVIEW);
-	glLoadIdentity();
-	glRotatef(time * 0.02f, 0, 1, 0.1);
-	glRotatef(time * 0.03f, 0, 0, 1);
-	glRotatef(time * 0.02f, 1, 0, 0.1);
-
 	glMatrixMode(GL_PROJECTION);
 	glBegin(GL_QUADS);
 
@@ -117,14 +101,6 @@ void draw::drawSphere(int longitudeResolution, int latitudeResolution)
 // Draw a sphere with points
 void draw::drawPointSphere(int longitudeResolution, int latitudeResolution)
 {
-	float time = glutGet(GLUT_ELAPSED_TIME);
-
-	glMatrixMode(GL_MODELVIEW);
-	glLoadIdentity();
-	glRotatef(time * 0.02f, 0, 1, 0.1);
-	glRotatef(time * 0.03f, 0, 0, 1);
-	glRotatef(time * 0.02f, 1, 0, 0.1);
-
 	glMatrixMode(GL_PROJECTION);
 	glBegin(GL_POINTS);
 	glColor3f(1.f, 0.6f, 0.072f);
@@ -149,15 +125,6 @@ void draw::drawPointSphere(int longitudeResolution, int latitudeResolution)
 // Draw cone primitive (res = )
 void draw::drawCone(int res)
 {
-	float time = glutGet(GLUT_ELAPSED_TIME);
-
-	glMatrixMode(GL_MODELVIEW);
-	glLoadIdentity();
-	glRotatef(time * 0.02f, 0, 1, 0.1);
-	glRotatef(time * 0.03f, 0, 0, 1);
-	glRotatef(time * 0.02f, 1, 0, 0.1);
-	glScalef(0.5f, 0.5f, 0.5f);
-
 	glMatrixMode(GL_PROJECTION);
 	glBegin(GL_TRIANGLES);
 

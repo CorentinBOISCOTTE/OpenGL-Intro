@@ -7,12 +7,19 @@
 
 void display();
 void Reshape(int w, int h);
+void Keyboard(unsigned char key, int x, int y);
+void SpecialKeyboard(int key, int x, int y);
+void Idle();
+void Init();
 void timer(int value) {
     glutPostRedisplay();
     glutTimerFunc(25, timer, 0);
 }
 float width;
 float height;
+int deltaTime;
+int oldTime;
+int goodTime;
 
 int main(int argc, char *argv[])
 {
@@ -20,6 +27,7 @@ int main(int argc, char *argv[])
     height = 720;
 
     glutInit(&argc, argv);
+    Init();
     glutInitDisplayMode(GLUT_RGBA);
     glutInitWindowSize(width, height);
     glutInitWindowPosition(760, 360);
@@ -33,7 +41,9 @@ int main(int argc, char *argv[])
     glutDisplayFunc(display);
     glutTimerFunc(25, timer, 0);
     glutPostRedisplay();
-    //glutKeyboardFunc(&Keyboard);
+    glutKeyboardFunc(&Keyboard);
+    glutSpecialFunc(&SpecialKeyboard);
+    glutIdleFunc(&Idle);
     glutMainLoop();
 
 
@@ -46,15 +56,18 @@ void display() {
 
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
+    /*glRotatef(time * 0.02f, 0, 1, 0.1);
+    glRotatef(time * 0.03f, 0, 0, 1);
+    glRotatef(time * 0.02f, 1, 0, 0.1);*/
 
     //glScalef(0.5f, 0.5f, 0.5f);
     
     //draw::drawTriangle();
     //draw::drawQuad();
-    //draw::drawCube(0.5f, 0.5f, 0.5f);
-    //draw::drawSphere(100, 100);
+    draw::drawCube(0.5f, 0.5f, 0.5f);
+    //draw::drawSphere(50, 50);
     //draw::drawPointSphere(100, 100);
-    draw::drawCone(30);
+    //draw::drawCone(30);
     //draw::drawGizmo();
     
     //Utils function
@@ -77,6 +90,59 @@ void Reshape(int w, int h)
     glLoadIdentity();
     gluPerspective(45, w / h, 0.1, 100);
     glPushMatrix();
+}
+
+void Keyboard(unsigned char key, int x, int y)
+{
+    switch (key)
+    {
+    case 'o':
+    case 'O':
+        glOrtho(-1.0, 1.0, -1.0, 1.0, 5, 100);
+        break;
+
+    case 'p':
+    case 'P':
+        gluPerspective(90.0, 1.5, 0.5, 5.0);
+        break;
+
+    case 'n':
+    case 'N':
+        glRotatef(deltaTime * 1.f, 0.f, 1.f, 0.f);
+        break;
+
+    case 'm':
+    case 'M':
+        glRotatef(deltaTime * 1.f, 0.f, -1.f, 0.f);
+        break;
+    }
+}
+
+void SpecialKeyboard(int key, int x, int y)
+{
+
+}
+
+void Idle()
+{
+    int time;
+
+    time = glutGet(GLUT_ELAPSED_TIME);
+
+    deltaTime = (time - oldTime);
+    oldTime = time;
+    /*if (deltaTime > 0)
+        goodTime = deltaTime;
+    else
+        deltaTime = goodTime;*/
+
+    //glutPostRedisplay();
+    std::cout << deltaTime << std::endl;
+}
+
+void Init()
+{
+    oldTime = 0;
 }
 
 // Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage
