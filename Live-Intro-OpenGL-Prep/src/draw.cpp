@@ -27,8 +27,6 @@ void draw::drawQuad(float halfSize)
 // Draw a cube (res = number of subdivision on each axes)
 void draw::drawCube(float resolutionX, float resolutionY, float resolutionZ)
 {
-	glMatrixMode(GL_PROJECTION);
-
 	glBegin(GL_QUADS);
 	glColor3f(1.f, 1.f, 1.f);
 	glVertex3f(-resolutionX, -resolutionY, resolutionZ);
@@ -71,7 +69,6 @@ void draw::drawCube(float resolutionX, float resolutionY, float resolutionZ)
 // Draw sphere (longitudes, lattitudes)
 void draw::drawSphere(int longitudeResolution, int latitudeResolution)
 {
-	glMatrixMode(GL_PROJECTION);
 	glBegin(GL_QUADS);
 
 	float currentAngle = PI / 2.f;
@@ -101,7 +98,6 @@ void draw::drawSphere(int longitudeResolution, int latitudeResolution)
 // Draw a sphere with points
 void draw::drawPointSphere(int longitudeResolution, int latitudeResolution)
 {
-	glMatrixMode(GL_PROJECTION);
 	glBegin(GL_POINTS);
 	glColor3f(1.f, 0.6f, 0.072f);
 
@@ -125,7 +121,6 @@ void draw::drawPointSphere(int longitudeResolution, int latitudeResolution)
 // Draw cone primitive (res = )
 void draw::drawCone(int res)
 {
-	glMatrixMode(GL_PROJECTION);
 	glBegin(GL_TRIANGLES);
 
 	float top = 0.5f;
@@ -153,4 +148,20 @@ void draw::drawCone(int res)
 }
 // Draw gizmo (3 axes from 0.0 to 1.0 of different color)
 void draw::drawGizmo()
-{}
+{
+	glBegin(GL_LINES);
+
+	glColor3f(1.f, 0.f, 0.f);
+	glVertex3f(0.f, 0.f, 0.f);
+	glVertex3f(1.f, 0.f, 0.f);
+
+	glColor3f(0.f, 1.f, 0.f);
+	glVertex3f(0.f, 0.f, 0.f);
+	glVertex3f(0.f, 1.f, 0.f);
+
+	glColor3f(0.f, 0.f, 1.f);
+	glVertex3f(0.f, 0.f, 0.f);
+	glVertex3f(0.f, 0.f, 1.f);
+
+	glEnd();
+}
