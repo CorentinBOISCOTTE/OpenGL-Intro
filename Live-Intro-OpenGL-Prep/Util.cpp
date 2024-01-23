@@ -28,12 +28,12 @@ void Keyboard(unsigned char key, int x, int y)
 
     case 'n':
     case 'N':
-        camera->yaw += PI / 12.f;
+        camera->yaw += PI / 20.f;
         break;
 
     case 'm':
     case 'M':
-        camera->yaw -= PI / 12.f;
+        camera->yaw -= PI / 20.f;
         break;
     }
 }
