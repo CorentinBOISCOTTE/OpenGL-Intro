@@ -136,12 +136,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Textures.cpp" />
     <ClCompile Include="Util.cpp" />
     <ClCompile Include="Display.cpp" />
     <ClCompile Include="Live-Intro-OpenGL-Prep.cpp" />
     <ClCompile Include="src\draw.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Textures.h" />
     <ClInclude Include="Util.h" />
     <ClInclude Include="Display.h" />
     <ClInclude Include="src\draw.hpp" />

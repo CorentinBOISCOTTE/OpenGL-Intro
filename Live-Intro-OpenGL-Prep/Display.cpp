@@ -1,5 +1,19 @@
 #include "Display.h"
 
+PPM texturePPM("resources/images/snail.ppm");
+
+void InitTexures()
+{
+    glGenTextures(1, &texturePPM.texID);
+
+    glBindTexture(GL_TEXTURE_2D, texturePPM.texID);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, texturePPM.width, texturePPM.height, 0, GL_RGB, GL_UNSIGNED_BYTE, texturePPM.pixelData.data());
+}
+
 Camera* Camera::instance = NULL;
 
 Camera::Camera(int _width, int _height) 
@@ -42,18 +56,24 @@ void Display() {
     Camera* camera = Camera::GetInstance();
     gluLookAt(0, 0, 0, cosf(camera->yaw), 0, sinf(camera->yaw), 0, 1, 0);
     glTranslatef(0.f, 0.f, -4.f);
-    glRotatef(time * 0.02f, 0, 1, 0.1);
+    /*glRotatef(time * 0.02f, 0, 1, 0.1);
     glRotatef(time * 0.03f, 0, 0, 1);
-    glRotatef(time * 0.02f, 1, 0, 0.1);
+    glRotatef(time * 0.02f, 1, 0, 0.1);*/
     //glScalef(0.5f, 0.5f, 0.5f);
 
     //draw::drawTriangle();
     //draw::drawQuad();
-    draw::drawCube(0.5f, 0.5f, 0.5f);
+    //draw::drawCube(0.5f, 0.5f, 0.5f);
     //draw::drawCone(30);
     //draw::drawSphere(50, 50);
     //draw::drawPointSphere(100, 100);
     //draw::drawGizmo();
+
+    glBindTexture(GL_TEXTURE_2D, texturePPM.texID);
+    draw::DrawQuadPPM();
+
+    //glBindTexture(GL_TEXTURE_2D, texID);
+
 
     glPopMatrix();
 

@@ -3,6 +3,7 @@
 #include <iostream>
 #include "freeglut/GL/freeglut.h"
 #include "src/draw.hpp"
+#include "Textures.h"
 constexpr float PI = 3.14159265359;
 
 class Camera
@@ -22,4 +23,5 @@ public:
 	~Camera();
 };
 
+void InitTexures();
 void Display();

@@ -23,4 +23,6 @@ namespace draw
 
     // Draw gizmo (3 axes from 0.0 to 1.0 of different color)
     void drawGizmo();
+
+    void DrawQuadPPM();
 };
