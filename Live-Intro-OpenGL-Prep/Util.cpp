@@ -1,5 +1,25 @@
 #include "Util.h"
 
+AmbientLight::AmbientLight()
+{
+    params = new GLfloat[4]{ 1.f, 0.f, 0.f, 1.f };
+}
+
+AmbientLight::~AmbientLight()
+{
+    delete[] params;
+}
+
+DirectionalLight::DirectionalLight()
+{
+    params = new GLfloat[4]{ 1.f, 1.f, 10.f, 1.f };
+}
+
+DirectionalLight::~DirectionalLight()
+{
+    delete[] params;
+}
+
 void timer(int value) 
 {
     glutPostRedisplay();
@@ -8,6 +28,8 @@ void timer(int value)
 
 void Keyboard(unsigned char key, int x, int y)
 {
+    AmbientLight aLight;
+    DirectionalLight dLight;
     Camera* camera = Camera::GetInstance();
 
     switch (key)
@@ -34,6 +56,21 @@ void Keyboard(unsigned char key, int x, int y)
     case 'm':
     case 'M':
         camera->yaw -= PI / 20.f;
+        break;
+
+    case 'l':
+    case 'L':
+        glEnable(GL_LIGHTING);
+        glEnable(GL_LIGHT0);
+        glLightfv(GL_LIGHT0, GL_AMBIENT, aLight.params);
+        glLightfv(GL_LIGHT0, GL_POSITION, dLight.params);
+        glEnable(GL_COLOR_MATERIAL);
+        break;
+
+    case 'y':
+    case 'Y':
+        glDisable(GL_LIGHTING);
+        glDisable(GL_COLOR_MATERIAL);
         break;
     }
 }

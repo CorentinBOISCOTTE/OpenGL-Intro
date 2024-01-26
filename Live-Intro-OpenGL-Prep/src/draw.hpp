@@ -25,4 +25,6 @@ namespace draw
     void drawGizmo();
 
     void DrawQuadPPM();
+
+    void DrawCubeLight(float resolutionX, float resolutionY, float resolutionZ);
 };

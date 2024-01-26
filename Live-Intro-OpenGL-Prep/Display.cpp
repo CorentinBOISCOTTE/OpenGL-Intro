@@ -14,7 +14,7 @@ void InitTexures()
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, texturePPM.width, texturePPM.height, 0, GL_RGB, GL_UNSIGNED_BYTE, texturePPM.pixelData.data());
 }
 
-Camera* Camera::instance = NULL;
+Camera* Camera::instance = nullptr;
 
 Camera::Camera(int _width, int _height) 
 {
@@ -56,9 +56,9 @@ void Display() {
     Camera* camera = Camera::GetInstance();
     gluLookAt(0, 0, 0, cosf(camera->yaw), 0, sinf(camera->yaw), 0, 1, 0);
     glTranslatef(0.f, 0.f, -4.f);
-    /*glRotatef(time * 0.02f, 0, 1, 0.1);
+    glRotatef(time * 0.02f, 0, 1, 0.1);
     glRotatef(time * 0.03f, 0, 0, 1);
-    glRotatef(time * 0.02f, 1, 0, 0.1);*/
+    glRotatef(time * 0.02f, 1, 0, 0.1);
     //glScalef(0.5f, 0.5f, 0.5f);
 
     //draw::drawTriangle();
@@ -69,10 +69,12 @@ void Display() {
     //draw::drawPointSphere(100, 100);
     //draw::drawGizmo();
 
-    glBindTexture(GL_TEXTURE_2D, texturePPM.texID);
-    draw::DrawQuadPPM();
+    //glBindTexture(GL_TEXTURE_2D, texturePPM.texID);
+    //draw::DrawQuadPPM();
 
     //glBindTexture(GL_TEXTURE_2D, texID);
+
+    draw::DrawCubeLight(0.5f, 0.5f, 0.5f);
 
 
     glPopMatrix();
