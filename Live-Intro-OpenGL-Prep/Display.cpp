@@ -56,9 +56,9 @@ void Display() {
     Camera* camera = Camera::GetInstance();
     gluLookAt(0, 0, 0, cosf(camera->yaw), 0, sinf(camera->yaw), 0, 1, 0);
     glTranslatef(0.f, 0.f, -4.f);
-    glRotatef(time * 0.02f, 0, 1, 0.1);
+    /*glRotatef(time * 0.02f, 0, 1, 0.1);
     glRotatef(time * 0.03f, 0, 0, 1);
-    glRotatef(time * 0.02f, 1, 0, 0.1);
+    glRotatef(time * 0.02f, 1, 0, 0.1);*/
     //glScalef(0.5f, 0.5f, 0.5f);
 
     //draw::drawTriangle();
@@ -74,7 +74,28 @@ void Display() {
 
     //glBindTexture(GL_TEXTURE_2D, texID);
 
-    draw::DrawCubeLight(0.5f, 0.5f, 0.5f);
+    //draw::DrawCubeLight(0.5f, 0.5f, 0.5f);
+
+    draw::DrawCubePerso(-0.5f, -0.5f, 0.5f, 1.f);
+    draw::DrawCubePerso(-0.5f, -0.5f, 0.f, 1.f);
+    draw::DrawCubePerso(-0.5f, -0.5f, -0.5f, 1.f);
+    draw::DrawCubePerso(-0.5f, -0.5f, -1.f, 1.f);
+    draw::DrawCubePerso(-0.5f, -0.5f, -1.5f, 1.f);
+    draw::DrawCubePerso(-0.5f, -0.5f, -2.f, 1.f);
+    draw::DrawCubePerso(-0.5f, -0.5f, -2.5f, 1.f);
+    draw::DrawCubePerso(-0.5f, -0.5f, -3.f, 1.f);
+    draw::DrawCubePerso(-0.5f, -0.5f, -3.5f, 1.f);
+    draw::DrawCubePerso(-0.5f, -0.5f, -4.f, 1.f);
+    draw::DrawCubePerso(-1.f, -0.5f, -4.f, 1.f);
+    draw::DrawCubePerso(-1.5f, -0.5f, -4.f, 1.f);
+    draw::DrawCubePerso(-2.f, -0.5f, -4.f, 1.f);
+    /*DirectionalLight dLight;
+    AmbientLight aLight;
+    glEnable(GL_LIGHTING);
+    glEnable(GL_LIGHT0);
+    glLightfv(GL_LIGHT0, GL_AMBIENT, aLight.params);
+    glLightfv(GL_LIGHT0, GL_POSITION, dLight.params);
+    glEnable(GL_COLOR_MATERIAL);*/
 
 
     glPopMatrix();

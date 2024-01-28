@@ -27,4 +27,6 @@ namespace draw
     void DrawQuadPPM();
 
     void DrawCubeLight(float resolutionX, float resolutionY, float resolutionZ);
+
+    void DrawCubePerso(float x, float y, float z, float resolution);
 };

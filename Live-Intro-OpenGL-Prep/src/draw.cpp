@@ -227,3 +227,51 @@ void draw::DrawCubeLight(float resolutionX, float resolutionY, float resolutionZ
 	glEnd();
 
 }
+
+void draw::DrawCubePerso(float x, float y, float z, float resolution)
+{
+	glBegin(GL_QUADS);
+	glColor3f(1.f, 1.f, 1.f);
+	glNormal3f(0.f, 0.f, 1.f);
+	glVertex3f(x, y, z);
+	glVertex3f(x, y + resolution, z);
+	glVertex3f(x + resolution, y + resolution, z);
+	glVertex3f(x + resolution, y, z);
+
+	glColor3f(1.f, 0.f, 0.f);
+	glNormal3f(1.f, 0.f, 0.f);
+	glVertex3f(x + resolution, y, z - resolution);
+	glVertex3f(x + resolution, y, z);
+	glVertex3f(x + resolution, y + resolution, z);
+	glVertex3f(x + resolution, y + resolution, z - resolution);
+
+	glColor3f(0.f, 0.f, 1.f);
+	glNormal3f(0.f, -1.f, 0.f);
+	glVertex3f(x, y + resolution, z);
+	glVertex3f(x + resolution, y + resolution, z);
+	glVertex3f(x + resolution, y + resolution, z - resolution);
+	glVertex3f(x, y + resolution, z - resolution);
+
+	glColor3f(0.f, 1.f, 0.f);
+	glNormal3f(0.f, 1.f, 0.f);
+	glVertex3f(x, y, z);
+	glVertex3f(x, y, z - resolution);
+	glVertex3f(x + resolution, y, z - resolution);
+	glVertex3f(x + resolution, y, z);
+
+	glColor3f(1.f, 0.6f, 0.072f);
+	glNormal3f(-1.f, 0.f, 0.f);
+	glVertex3f(x, y, z);
+	glVertex3f(x, y + resolution, z);
+	glVertex3f(x, y + resolution, z - resolution);
+	glVertex3f(x, y, z - resolution);
+
+	glColor3f(1.f, 1.f, 0.f);
+	glNormal3f(0.f, 0.f, -1.f);
+	glVertex3f(x, y, z - resolution);
+	glVertex3f(x, y + resolution, z - resolution);
+	glVertex3f(x + resolution, y + resolution, z - resolution);
+	glVertex3f(x + resolution, y, z - resolution);
+	glEnd();
+
+}

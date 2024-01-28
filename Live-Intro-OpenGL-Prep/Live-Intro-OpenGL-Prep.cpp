@@ -16,10 +16,6 @@ int main(int argc, char *argv[])
     glutCreateWindow("My GLUT Window");
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_TEXTURE_2D);
-    GLfloat params[4] = { 1.f, 1.f, 1.f, 1.f };
-    /*glEnable(GL_LIGHTING);
-    glEnable(GL_LIGHT7);
-    glLightfv(GL_LIGHT7, GL_AMBIENT, params);*/
     InitTexures();
     BMP textBMP("resources/images/bmpFile.bmp");
     glClearColor(0.2f, 0.2f, 0.2f,1.f);

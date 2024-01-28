@@ -12,7 +12,7 @@ AmbientLight::~AmbientLight()
 
 DirectionalLight::DirectionalLight()
 {
-    params = new GLfloat[4]{ 1.f, 1.f, 10.f, 1.f };
+    params = new GLfloat[4]{ 1.f, 2.f, -4.f, 1.f };
 }
 
 DirectionalLight::~DirectionalLight()
@@ -50,12 +50,12 @@ void Keyboard(unsigned char key, int x, int y)
 
     case 'n':
     case 'N':
-        camera->yaw += PI / 20.f;
+        camera->yaw -= PI / 20.f;
         break;
 
     case 'm':
     case 'M':
-        camera->yaw -= PI / 20.f;
+        camera->yaw += PI / 20.f;
         break;
 
     case 'l':
@@ -80,19 +80,19 @@ void SpecialKeyboard(int key, int x, int y)
     switch (key)
     {
     case GLUT_KEY_LEFT:
-        glTranslatef(-0.25, 0.0, 0.0);
-        break;
-
-    case GLUT_KEY_RIGHT:
         glTranslatef(0.25, 0.0, 0.0);
         break;
 
+    case GLUT_KEY_RIGHT:
+        glTranslatef(-0.25, 0.0, 0.0);
+        break;
+
     case GLUT_KEY_UP:
-        glTranslatef(0.0, 0.25, 0.0);
+        glTranslatef(0.0, 0, 0.25);
         break;
 
     case GLUT_KEY_DOWN:
-        glTranslatef(0.0, -0.25, 0.0);
+        glTranslatef(0.0, 0, -0.25);
         break;
     }
 }
