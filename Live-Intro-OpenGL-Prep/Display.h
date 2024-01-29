@@ -14,5 +14,3 @@ void Display2();
 void Display3();
 void Display4(float time);
 void Display5();
-
-void SetState();
