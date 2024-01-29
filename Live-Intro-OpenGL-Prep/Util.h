@@ -7,10 +7,7 @@
 void timer(int value);
 
 void Keyboard(unsigned char key, int x, int y);
-void Keyboard1(unsigned char key, int x, int y);
 void Keyboard2(unsigned char key, int x, int y);
-void Keyboard3(unsigned char key, int x, int y);
-void Keyboard4(unsigned char key, int x, int y);
 void Keyboard5(unsigned char key, int x, int y);
 void SpecialKeyboard(int key, int x, int y);
 void SpecialKeyboard1(int key, int x, int y);
@@ -54,3 +51,6 @@ public:
 	State();
 	~State() = default;
 };
+
+ExerciseState GetState();
+ExerciseState GetOldState();

@@ -35,8 +35,110 @@ void timer(int value)
 void Keyboard(unsigned char key, int x, int y)
 {
     Camera* camera = Camera::GetInstance();
-        AmbientLight aLight;
-        DirectionalLight dLight;
+    switch (key)
+    {
+    case '1':
+        state.oldState = state.exerciseState;
+        state.exerciseState = ExerciseState::EXO1;
+        camera->x = 0.f;
+        camera->y = 0.f;
+        camera->z = 4.f;
+        camera->yaw = (3.f * PI) / 2.f;;
+        break;
+
+    case '2':
+        state.oldState = state.exerciseState;
+        state.exerciseState = ExerciseState::EXO2;
+        camera->x = 0.f;
+        camera->y = 0.f;
+        camera->z = 4.f;
+        camera->yaw = (3.f * PI) / 2.f;;
+        break;
+
+    case '3':
+        state.oldState = state.exerciseState;
+        state.exerciseState = ExerciseState::EXO3;
+        camera->x = 0.f;
+        camera->y = 0.f;
+        camera->z = 4.f;
+        camera->yaw = (3.f * PI) / 2.f;;
+        break;
+
+    case '4':
+        state.oldState = state.exerciseState;
+        state.exerciseState = ExerciseState::EXO4;
+        camera->x = 0.f;
+        camera->y = 0.f;
+        camera->z = 4.f;
+        camera->yaw = (3.f * PI) / 2.f;;
+        break;
+
+    case '5':
+        state.oldState = state.exerciseState;
+        state.exerciseState = ExerciseState::EXO5;
+        camera->x = 0.f;
+        camera->y = 0.f;
+        camera->z = 4.f;
+        camera->yaw = (3.f * PI) / 2.f;;
+        break;
+    }
+
+    switch (state.exerciseState)
+    {
+    case ExerciseState::EXO1:
+        break;
+
+    case ExerciseState::EXO2:
+        Keyboard2(key, x, y);
+        break;
+
+    case ExerciseState::EXO3:
+        break;
+
+    case ExerciseState::EXO4:
+        break;
+
+    case ExerciseState::EXO5:
+        Keyboard5(key, x, y);
+        break;
+    }
+}
+
+void Keyboard2(unsigned char key, int x, int y)
+{
+    Camera* camera = Camera::GetInstance();
+
+    switch (key)
+    {
+    case 'o':
+    case 'O':
+        glMatrixMode(GL_PROJECTION);
+        glLoadIdentity();
+        glOrtho(-1.0, 1.0, -1.0 * 0.666, 1.0 * 0.666, 0.01, 100);
+        break;
+
+    case 'p':
+    case 'P':
+        glMatrixMode(GL_PROJECTION);
+        glLoadIdentity();
+        gluPerspective(45.0, 1.5, 0.01, 100.0);
+        break;
+
+    case 'n':
+    case 'N':
+        camera->yaw += PI / 20.f;
+        break;
+
+    case 'm':
+    case 'M':
+        camera->yaw -= PI / 20.f;
+        break;
+    }
+}
+
+void Keyboard5(unsigned char key, int x, int y)
+{
+    Camera* camera = Camera::GetInstance();
 
     switch (key)
     {
@@ -63,59 +165,12 @@ void Keyboard(unsigned char key, int x, int y)
     case 'M':
         camera->yaw += PI / 20.f;
         break;
-
-    case 'l':
-    case 'L':
-
-        // glPushMatrix();
-        glEnable(GL_LIGHTING);
-        glEnable(GL_LIGHT0);
-        glEnable(GL_LIGHT1);
-        glLightfv(GL_LIGHT0, GL_AMBIENT, aLight.params);
-        glLightfv(GL_LIGHT0, GL_POSITION, aLight.pos);
-        // glLightfv(GL_LIGHT1, GL_DIFFUSE, dLight.params);
-        // glLightfv(GL_LIGHT1, GL_POSITION, dLight.pos);
-        glEnable(GL_COLOR_MATERIAL);
-        break;
-
-    case 'y':
-    case 'Y':
-        glDisable(GL_COLOR_MATERIAL);
-        glDisable(GL_LIGHT0);
-        glDisable(GL_LIGHT1);
-        glDisable(GL_LIGHTING);
-        break;
     }
-}
-
-void Keyboard1(unsigned char key, int x, int y)
-{
-
-}
-
-void Keyboard2(unsigned char key, int x, int y)
-{
-
-}
-
-void Keyboard3(unsigned char key, int x, int y)
-{
-
-}
-
-void Keyboard4(unsigned char key, int x, int y)
-{
-
-}
-
-void Keyboard5(unsigned char key, int x, int y)
-{
-
 }
 
 void SpecialKeyboard(int key, int x, int y)
 {
-    /*switch (exerciseState)
+    switch (state.exerciseState)
     {
     case ExerciseState::EXO2:
         SpecialKeyboard1(key, x, y);
@@ -124,7 +179,7 @@ void SpecialKeyboard(int key, int x, int y)
     case ExerciseState::EXO5:
         SpecialKeyboard2(key, x, y);
         break;
-    }*/
+    }
 }
 
 void SpecialKeyboard1(int key, int x, int y)
@@ -177,4 +232,14 @@ State::State()
 {
     exerciseState = ExerciseState::EXO1;
     oldState = ExerciseState::EXO1;
+}
+
+ExerciseState GetState()
+{
+    return state.exerciseState;
+}
+
+ExerciseState GetOldState()
+{
+    return state.oldState;
 }

@@ -3,13 +3,8 @@
 PPM texturePPM("resources/images/snail.ppm");
 BMP textBMP("resources/images/bmpFile.bmp");
 
-ExerciseState exerciseState = ExerciseState::EXO4;
-ExerciseState oldState;
-
-void SetState()
-{
-
-}
+ExerciseState exerciseState = ExerciseState::EXO1;
+ExerciseState oldState = ExerciseState::EXO1;
 
 void InitTexures()
 {
@@ -63,27 +58,43 @@ void Display() {
 
     glFlush();
 
+    exerciseState = GetState();
+    oldState = GetOldState();
 }
 
 void Display1(float time)
 {
-    glTranslatef(0.f, 0.f, -4.f);
+    glDisable(GL_COLOR_MATERIAL);
+    glDisable(GL_LIGHT0);
+    glDisable(GL_LIGHT1);
+    glDisable(GL_LIGHTING);
+    glTranslatef(0.f, 0.f, -10.f);
     glRotatef(time * 0.02f, 0, 1, 0.1);
     glRotatef(time * 0.03f, 0, 0, 1);
     glRotatef(time * 0.02f, 1, 0, 0.1);
-    //glScalef(0.5f, 0.5f, 0.5f);
 
-    //draw::drawTriangle();
-    //draw::drawQuad();
+    draw::drawGizmo();
+
+    glTranslatef(2.f, 0.f, 0.f);
+    draw::drawTriangle();
+    glTranslatef(-4.f, 0.f, 0.f);
+    draw::drawQuad();
+    glTranslatef(0.f, 2.f, 0.f);
     draw::drawCube(0.5f, 0.5f, 0.5f);
-    //draw::drawCone(30);
-    //draw::drawSphere(50, 50);
-    //draw::drawPointSphere(100, 100);
-    //draw::drawGizmo();
+    glTranslatef(2.f, 0.f, 0.f);
+    draw::drawCone(30);
+    glTranslatef(2.f, 0.f, 0.f);
+    draw::drawSphere(50, 50);
+    glTranslatef(-2.f, -4.f, 0.f);
+    draw::drawPointSphere(100, 100);
 }
 
 void Display2()
 {
+    glDisable(GL_COLOR_MATERIAL);
+    glDisable(GL_LIGHT0);
+    glDisable(GL_LIGHT1);
+    glDisable(GL_LIGHTING);
     Camera* camera = Camera::GetInstance();
     gluLookAt(camera->x, camera->y, 0, cosf(camera->yaw + PI), 0, sinf(camera->yaw + PI), 0, -1, 0);
     glTranslatef(0.f, 0.f, 4.f);
@@ -92,17 +103,20 @@ void Display2()
 
 void Display3()
 {
+    glDisable(GL_COLOR_MATERIAL);
+    glDisable(GL_LIGHT0);
+    glDisable(GL_LIGHT1);
+    glDisable(GL_LIGHTING);
     glTranslatef(0.f, 0.f, -4.f);
     glBindTexture(GL_TEXTURE_2D, texturePPM.texID);
     draw::DrawQuadPPM();
     glBindTexture(GL_TEXTURE_2D, textBMP.texID);
     draw::DrawQuadBMP();
-
-    //glBindTexture(GL_TEXTURE_2D, texID);
 }
 
 void Display4(float time)
 {
+   
     AmbientLight aLight;
     DirectionalLight dLight;
 
@@ -112,8 +126,8 @@ void Display4(float time)
     glEnable(GL_LIGHT1);
     glLightfv(GL_LIGHT0, GL_AMBIENT, aLight.params);
     glLightfv(GL_LIGHT0, GL_POSITION, aLight.pos);
-   // glLightfv(GL_LIGHT1, GL_DIFFUSE, dLight.params);
-   // glLightfv(GL_LIGHT1, GL_POSITION, dLight.pos);
+    glLightfv(GL_LIGHT1, GL_DIFFUSE, dLight.params);
+    glLightfv(GL_LIGHT1, GL_POSITION, dLight.pos);
     glEnable(GL_COLOR_MATERIAL);
     glPopMatrix();
 
@@ -121,15 +135,33 @@ void Display4(float time)
     glRotatef(time * 0.02f, 0, 1, 0.1);
     glRotatef(time * 0.03f, 0, 0, 1);
     glRotatef(time * 0.02f, 1, 0, 0.1);
+    glBindTexture(GL_TEXTURE_2D, texturePPM.texID);
+    draw::DrawCubePerso(-0.5f, -0.5f, 0.5f, 1.f);
 
-    draw::DrawCubeLight(0.5f, 0.5f, 0.5f);
+    glDisable(GL_COLOR_MATERIAL);
+    glDisable(GL_LIGHT0);
+    glDisable(GL_LIGHT1);
+    glDisable(GL_LIGHTING);
 }
 
 void Display5()
 {
+    glEnable(GL_LIGHTING);
+    glEnable(GL_LIGHT0);
+    glEnable(GL_LIGHT1);
+
+    float* ambP = new float[4]{ 1.f, 1.f, 1.f, 1.f };
+    float* ambPos = new float[4]{ 1.f, 1.f, 1.f, 0.f };
+    float* dirP = new float[4]{ 1.f, 1.f, 1.f, 1.f };
+    float* dirPos = new float[4]{ 5.f, 0.f, 14.f, 0.f };
+
+    glLightfv(GL_LIGHT0, GL_AMBIENT, ambP);
+    glLightfv(GL_LIGHT0, GL_POSITION, ambPos);
+    glLightfv(GL_LIGHT1, GL_DIFFUSE, dirP);
+    glLightfv(GL_LIGHT1, GL_POSITION, dirPos);
+
     Camera* camera = Camera::GetInstance();
     gluLookAt(camera->x, 0, camera->z, camera->x + cosf(camera->yaw), 0, camera->z + sinf(camera->yaw), 0, 1, 0);
-
     glBindTexture(GL_TEXTURE_2D, texturePPM.texID);
     draw::DrawCubePerso(-0.5f, -0.5f, 0.5f, 1.f);
     draw::DrawCubePerso(-0.5f, -0.5f, -0.5f, 1.f);
@@ -139,16 +171,62 @@ void Display5()
     draw::DrawCubePerso(-0.5f, -0.5f, -4.5f, 1.f);
     draw::DrawCubePerso(-0.5f, -0.5f, -5.5f, 1.f);
     draw::DrawCubePerso(-0.5f, -0.5f, -6.5f, 1.f);
-    draw::DrawCubePerso(-0.5f, -0.5f, -7.5f, 1.f);
     draw::DrawCubePerso(-0.5f, -0.5f, -8.5f, 1.f);
     draw::DrawCubePerso(-1.5f, -0.5f, -8.5f, 1.f);
     draw::DrawCubePerso(-2.5f, -0.5f, -8.5f, 1.f);
     draw::DrawCubePerso(-3.5f, -0.5f, -8.5f, 1.f);
-    /*DirectionalLight dLight;
-    AmbientLight aLight;
-    glEnable(GL_LIGHTING);
-    glEnable(GL_LIGHT0);
-    glLightfv(GL_LIGHT0, GL_AMBIENT, aLight.params);
-    glLightfv(GL_LIGHT0, GL_POSITION, dLight.params);
-    glEnable(GL_COLOR_MATERIAL);*/
+    draw::DrawCubePerso(-3.5f, -0.5f, -7.5f, 1.f);
+
+    draw::DrawCubePerso(-0.5f, -0.5f, -6.5f, 1.f);
+    draw::DrawCubePerso(0.5f, -0.5f, -6.5f, 1.f);
+    draw::DrawCubePerso(1.5f, -0.5f, -6.5f, 1.f);
+    draw::DrawCubePerso(2.5f, -0.5f, -6.5f, 1.f);
+    draw::DrawCubePerso(3.5f, -0.5f, -6.5f, 1.f);
+    draw::DrawCubePerso(0.5f, -0.5f, -8.5f, 1.f);
+    draw::DrawCubePerso(1.5f, -0.5f, -8.5f, 1.f);
+    draw::DrawCubePerso(2.5f, -0.5f, -8.5f, 1.f);
+    draw::DrawCubePerso(3.5f, -0.5f, -8.5f, 1.f);
+
+    draw::DrawCubePerso(3.5f, -0.5f, -5.5f, 1.f);
+    draw::DrawCubePerso(3.5f, -0.5f, -4.5f, 1.f);
+    draw::DrawCubePerso(3.5f, -0.5f, -3.5f, 1.f);
+    draw::DrawCubePerso(4.5f, -0.5f, -3.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -5.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -4.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -3.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -7.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -6.5f, 1.f);
+
+    draw::DrawCubePerso(5.5f, -0.5f, -8.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -9.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -10.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -11.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -12.5f, 1.f);
+    draw::DrawCubePerso(5.5f, -0.5f, -13.5f, 1.f);
+
+    draw::DrawCubePerso(3.5f, -0.5f, -9.5f, 1.f);
+    draw::DrawCubePerso(3.5f, -0.5f, -10.5f, 1.f);
+    draw::DrawCubePerso(3.5f, -0.5f, -11.5f, 1.f);
+    draw::DrawCubePerso(3.5f, -0.5f, -12.5f, 1.f);
+
+    draw::DrawCubePerso(3.5f, -0.5f, -13.5f, 1.f);
+
+    draw::DrawCubePerso(-2.5f, -0.5f, 0.5f, 1.f);
+    draw::DrawCubePerso(-2.5f, -0.5f, -0.5f, 1.f);
+    draw::DrawCubePerso(-2.5f, -0.5f, -1.5f, 1.f);
+    draw::DrawCubePerso(-2.5f, -0.5f, -2.5f, 1.f);
+    draw::DrawCubePerso(-2.5f, -0.5f, -3.5f, 1.f);
+    draw::DrawCubePerso(-2.5f, -0.5f, -4.5f, 1.f);
+    draw::DrawCubePerso(-2.5f, -0.5f, -5.5f, 1.f);
+    draw::DrawCubePerso(-2.5f, -0.5f, -6.5f, 1.f);
+    draw::DrawCubePerso(-3.5f, -0.5f, -6.5f, 1.f);
+
+    delete[] dirPos;
+    delete[]dirP;
+    delete[] ambPos;
+    delete[] ambP;
+
+    glDisable(GL_LIGHT0);
+    glDisable(GL_LIGHT1);
+    glDisable(GL_LIGHTING);
 }
