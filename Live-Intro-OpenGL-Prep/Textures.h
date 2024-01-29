@@ -7,6 +7,7 @@
 #include <sstream>
 #include <vector>
 #include <stdbool.h>
+#include <algorithm>
 
 class PPM
 {
@@ -37,6 +38,8 @@ public:
 
 	int width;
 	int height;
+
+	GLuint texID;
 
 	BMP(std::string _path);
 	~BMP() = default;

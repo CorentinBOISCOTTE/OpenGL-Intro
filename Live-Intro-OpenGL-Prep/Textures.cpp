@@ -96,16 +96,34 @@ void BMP::LoadBMP()
 {
     std::ifstream file(path);
 
- 
-   //width
-    //height
-    //
+    file.ignore(18);
+    int bmpWidth;
+    file.read(reinterpret_cast<char*>(&bmpWidth), sizeof(bmpWidth));
+    width = bmpWidth;
 
-    int DWordSize;
-    file.read(reinterpret_cast<char*>(&DWordSize), sizeof(DWordSize)); //4offset
+    int bmpHeight;
+    file.read(reinterpret_cast<char*>(&bmpHeight), sizeof(bmpHeight));
+    height = bmpHeight;
 
+    file.ignore(28);
+    
+    int size = bmpWidth * bmpHeight * 4;
+    pixelData = std::vector<GLubyte>(size);
 
-    int pixel0R;
-    file.read(reinterpret_cast<char*>(&pixel0R), sizeof(pixel0R)); //4offset
-    std::cout << "DWordSize : " << DWordSize << std::endl;
+    for (int i = 0; i < size - 4; i += 4)
+    {
+        GLubyte value;
+        GLubyte value1;
+        GLubyte value2;
+        GLubyte value3;
+        file.read(reinterpret_cast<char*>(&value), sizeof(value)); // b
+        file.read(reinterpret_cast<char*>(&value1), sizeof(value1)); // g
+        file.read(reinterpret_cast<char*>(&value2), sizeof(value2)); // r
+        file.read(reinterpret_cast<char*>(&value3), sizeof(value3)); // a
+
+        pixelData[i] = value2;
+        pixelData[i + 1] = value1;
+        pixelData[i + 2] = value;
+        pixelData[i + 3] = value3;
+    }
 }

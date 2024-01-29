@@ -136,6 +136,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Textures.cpp" />
     <ClCompile Include="Util.cpp" />
     <ClCompile Include="Display.cpp" />
@@ -143,6 +144,7 @@
     <ClCompile Include="src\draw.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Camera.h" />
     <ClInclude Include="Textures.h" />
     <ClInclude Include="Util.h" />
     <ClInclude Include="Display.h" />

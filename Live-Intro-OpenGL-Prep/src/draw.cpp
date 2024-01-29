@@ -1,7 +1,7 @@
 #include "draw.hpp"
 #include "freeglut/GL/freeglut.h"
 
-constexpr float PI = 3.14159265359;
+constexpr float PI = 3.14159265359f;
 
 // Draw triangle with vertices at (-0.5, -0.5), (0.5, -0.5), (0.0, 0.5)
 void draw::drawTriangle()
@@ -180,6 +180,20 @@ void draw::DrawQuadPPM()
 	glEnd();
 }
 
+void draw::DrawQuadBMP()
+{
+	glBegin(GL_QUADS);
+	glTexCoord2f(0, 0);
+	glVertex2f(0.5f, -0.5f);
+	glTexCoord2f(1, 0);
+	glVertex2f(1.5f, -0.5f);
+	glTexCoord2f(1, 1);
+	glVertex2f(1.5f, 0.5f);
+	glTexCoord2f(0, 1);
+	glVertex2f(0.5f, 0.5f);
+	glEnd();
+}
+
 void draw::DrawCubeLight(float resolutionX, float resolutionY, float resolutionZ)
 {
 	glBegin(GL_QUADS);
@@ -233,44 +247,63 @@ void draw::DrawCubePerso(float x, float y, float z, float resolution)
 	glBegin(GL_QUADS);
 	glColor3f(1.f, 1.f, 1.f);
 	glNormal3f(0.f, 0.f, 1.f);
+	glTexCoord2f(0, 0);
 	glVertex3f(x, y, z);
+	glTexCoord2f(0, 1);
 	glVertex3f(x, y + resolution, z);
+	glTexCoord2f(1, 1);
 	glVertex3f(x + resolution, y + resolution, z);
+	glTexCoord2f(1, 0);
 	glVertex3f(x + resolution, y, z);
 
-	glColor3f(1.f, 0.f, 0.f);
 	glNormal3f(1.f, 0.f, 0.f);
+	glTexCoord2f(0, 0);
 	glVertex3f(x + resolution, y, z - resolution);
+	glTexCoord2f(0, 1);
 	glVertex3f(x + resolution, y, z);
+	glTexCoord2f(1, 1);
 	glVertex3f(x + resolution, y + resolution, z);
+	glTexCoord2f(1, 0);
 	glVertex3f(x + resolution, y + resolution, z - resolution);
 
-	glColor3f(0.f, 0.f, 1.f);
 	glNormal3f(0.f, -1.f, 0.f);
+	glTexCoord2f(0, 0);
 	glVertex3f(x, y + resolution, z);
+	glTexCoord2f(0, 1);
 	glVertex3f(x + resolution, y + resolution, z);
+	glTexCoord2f(1, 1);
 	glVertex3f(x + resolution, y + resolution, z - resolution);
+	glTexCoord2f(1, 0);
 	glVertex3f(x, y + resolution, z - resolution);
 
-	glColor3f(0.f, 1.f, 0.f);
 	glNormal3f(0.f, 1.f, 0.f);
+	glTexCoord2f(0, 0);
 	glVertex3f(x, y, z);
+	glTexCoord2f(0, 1);
 	glVertex3f(x, y, z - resolution);
+	glTexCoord2f(1, 1);
 	glVertex3f(x + resolution, y, z - resolution);
+	glTexCoord2f(1, 0);
 	glVertex3f(x + resolution, y, z);
 
-	glColor3f(1.f, 0.6f, 0.072f);
 	glNormal3f(-1.f, 0.f, 0.f);
+	glTexCoord2f(0, 0);
 	glVertex3f(x, y, z);
+	glTexCoord2f(0, 1);
 	glVertex3f(x, y + resolution, z);
+	glTexCoord2f(1, 1);
 	glVertex3f(x, y + resolution, z - resolution);
+	glTexCoord2f(1, 0);
 	glVertex3f(x, y, z - resolution);
 
-	glColor3f(1.f, 1.f, 0.f);
 	glNormal3f(0.f, 0.f, -1.f);
+	glTexCoord2f(0, 0);
 	glVertex3f(x, y, z - resolution);
+	glTexCoord2f(0, 1);
 	glVertex3f(x, y + resolution, z - resolution);
+	glTexCoord2f(1, 1);
 	glVertex3f(x + resolution, y + resolution, z - resolution);
+	glTexCoord2f(1, 0);
 	glVertex3f(x + resolution, y, z - resolution);
 	glEnd();
 

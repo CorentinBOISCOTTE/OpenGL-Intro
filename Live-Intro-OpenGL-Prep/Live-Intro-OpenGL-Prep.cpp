@@ -2,12 +2,14 @@
 #include "freeglut/GL/freeglut.h"
 #include "src/draw.hpp"
 #include "Util.h"
+#include "Display.h"
+#include "Camera.h"
 
 float width;
 float height;
 GLuint texID;
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     glutInit(&argc, argv);
     Camera* camera = Camera::GetInstance();
@@ -18,7 +20,7 @@ int main(int argc, char *argv[])
     glEnable(GL_TEXTURE_2D);
     InitTexures();
     BMP textBMP("resources/images/bmpFile.bmp");
-    glClearColor(0.2f, 0.2f, 0.2f,1.f);
+    glClearColor(0.2f, 0.2f, 0.2f, 1.f);
     //glutReshapeFunc(Reshape);
     glutDisplayFunc(&Display);
     glutTimerFunc(25, timer, 0);
@@ -32,4 +34,5 @@ int main(int argc, char *argv[])
 
     return 0;
 }
+
 
