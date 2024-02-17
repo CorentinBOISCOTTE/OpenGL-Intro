@@ -308,3 +308,5 @@ void draw::DrawCubePerso(float x, float y, float z, float resolution)
 	glEnd();
 
 }
+
+

@@ -54,6 +54,14 @@ void Display() {
 
     }
 
+    //glTranslatef(0.f, 0.f, -4.f);
+
+    //Object cube(0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 1.f, 1.f, 1.f);
+    //cube.DrawCube();
+
+    //glTranslatef(0.f, 0.f, -4.f);
+    //draw::drawCube(0.5f, 0.5f, 0.5f);
+
     glPopMatrix();
 
     glFlush();
@@ -80,11 +88,15 @@ void Display1(float time)
     glTranslatef(-4.f, 0.f, 0.f);
     draw::drawQuad();
     glTranslatef(0.f, 2.f, 0.f);
-    draw::drawCube(0.5f, 0.5f, 0.5f);
+    Object cube(-2.f, -1.f, 0.f, 0.f, 0.f, 0.f, 1.f, 1.f, 1.f);
+    cube.DrawCube();
+    Object sphere(0.f, 2.f, 0.f, 0.f, 0.f, 0.f, 1.f, 1.f, 1.f, &cube);
+    sphere.DrawSphere(50, 50);
+    //draw::drawCube(0.5f, 0.5f, 0.5f);
     glTranslatef(2.f, 0.f, 0.f);
     draw::drawCone(30);
     glTranslatef(2.f, 0.f, 0.f);
-    draw::drawSphere(50, 50);
+    //draw::drawSphere(50, 50);
     glTranslatef(-2.f, -4.f, 0.f);
     draw::drawPointSphere(100, 100);
 }
@@ -229,4 +241,103 @@ void Display5()
     glDisable(GL_LIGHT0);
     glDisable(GL_LIGHT1);
     glDisable(GL_LIGHTING);
+}
+
+Object::Object(float x, float y, float z, float rX, float rY, float rZ, float sX, float sY, float sZ, Object* parent)
+{
+    TRS = Matrix4x4TRS(x, y, z, rX, rY, rZ, sX, sY, sZ);
+
+    if (parent != nullptr)
+    {
+        TRS = parent->TRS * TRS;
+    }
+
+    Vector4D homogeneous(0.f, 0.f, 0.f, 1.f);
+    Vector4D newPos = TRS * homogeneous;
+
+    pos = { newPos.x, newPos.y, newPos.z };
+
+}
+
+void Object::DrawCube()
+{
+    Vector4D p1 = TRS * Vector4D{ -0.5f, -0.5f, 0.5f, 1.f };
+    Vector4D p2 = TRS * Vector4D{ -0.5f, 0.5f, 0.5f, 1.f };
+    Vector4D p3 = TRS * Vector4D{ 0.5f, 0.5f, 0.5f, 1.f };
+    Vector4D p4 = TRS * Vector4D{ 0.5f, -0.5f, 0.5f, 1.f };
+    Vector4D p5 = TRS * Vector4D{ -0.5f, -0.5f, -0.5f, 1.f };
+    Vector4D p6 = TRS * Vector4D{ -0.5f, 0.5f, -0.5f, 1.f };
+    Vector4D p7 = TRS * Vector4D{ 0.5f, 0.5f, -0.5f, 1.f };
+    Vector4D p8 = TRS * Vector4D{ 0.5f, -0.5f, -0.5f, 1.f };
+
+    glBegin(GL_QUADS);
+    glColor3f(1.f, 1.f, 1.f);
+    glVertex3f(p5.x, p5.y, p5.z);
+    glVertex3f(p6.x, p6.y, p6.z);
+    glVertex3f(p7.x, p7.y, p7.z);
+    glVertex3f(p8.x, p8.y, p8.z);
+
+    glColor3f(1.f, 0.f, 0.f);
+    glVertex3f(p5.x, p5.y, p5.z);
+    glVertex3f(p6.x, p6.y, p6.z);
+    glVertex3f(p2.x, p2.y, p2.z);
+    glVertex3f(p1.x, p1.y, p1.z);
+
+    glColor3f(0.f, 0.f, 1.f);
+    glVertex3f(p7.x, p8.y, p7.z);
+    glVertex3f(p8.x, p7.y, p8.z);
+    glVertex3f(p3.x, p3.y, p3.z);
+    glVertex3f(p4.x, p4.y, p4.z);
+
+    glColor3f(0.f, 1.f, 0.f);
+    glVertex3f(p1.x, p1.y, p1.z);
+    glVertex3f(p2.x, p2.y, p2.z);
+    glVertex3f(p3.x, p3.y, p3.z);
+    glVertex3f(p4.x, p4.y, p4.z);
+
+    glColor3f(1.f, 0.6f, 0.072f);
+    glVertex3f(p1.x, p1.y, p1.z);
+    glVertex3f(p4.x, p4.y, p4.z);
+    glVertex3f(p8.x, p8.y, p8.z);
+    glVertex3f(p5.x, p5.y, p5.z);
+
+    glColor3f(1.f, 1.f, 0.f);
+    glVertex3f(p2.x, p2.y, p2.z);
+    glVertex3f(p3.x, p3.y, p3.z);
+    glVertex3f(p7.x, p7.y, p7.z);
+    glVertex3f(p6.x, p6.y, p6.z);
+}
+
+void Object::DrawSphere(int longitudeResolution, int latitudeResolution)
+{
+    glBegin(GL_QUADS);
+
+    float currentAngle = PI / 2.f;
+    float radius = 0.5f;
+
+    for (int i = 0; i < latitudeResolution; i++)
+    {
+        float currentAngle1 = 2.f * PI;
+
+        for (int j = 0; j < longitudeResolution; j++)
+        {
+            Vector4D p1 = TRS * Vector4D{ radius * cosf(currentAngle) * cosf(currentAngle1), radius * sinf(currentAngle), radius * cosf(currentAngle) * sinf(currentAngle1), 1.f };
+            Vector4D p2 = TRS * Vector4D{ radius * cosf(currentAngle) * cosf(currentAngle1 + ((2.f * PI) / longitudeResolution)), radius * sinf(currentAngle), radius * cosf(currentAngle) * sinf(currentAngle1 + ((2.f * PI) / longitudeResolution)), 1.f };
+            Vector4D p3 = TRS * Vector4D{ radius * cosf(currentAngle - (PI / latitudeResolution)) * cosf(currentAngle1 + ((2.f * PI) / longitudeResolution)), radius * sinf(currentAngle - (PI / latitudeResolution)), radius * cosf(currentAngle - (PI / latitudeResolution)) * sinf(currentAngle1 + ((2.f * PI) / longitudeResolution)), 1.f };
+            Vector4D p4 = TRS * Vector4D{ radius * cosf(currentAngle - (PI / latitudeResolution)) * cosf(currentAngle1), radius * sinf(currentAngle - (PI / latitudeResolution)), radius * cosf(currentAngle - (PI / latitudeResolution)) * sinf(currentAngle1), 1.f };
+
+            glColor3f(0.f, 0.f, 1.f);
+            glVertex3f(p1.x, p1.y, p1.z);
+            //glColor3f(0.f, 1.f, 0.f);
+            glVertex3f(p2.x, p2.y, p2.z);
+            //glColor3f(0.f, 0.f, 1.f);
+            glVertex3f(p3.x, p3.y, p3.z);
+            //glColor3f(1.f, 1.f, 1.f);
+            glVertex3f(p4.x, p4.y, p4.z);
+            currentAngle1 += (2.f * PI) / longitudeResolution;
+        }
+        currentAngle -= PI / latitudeResolution;
+    }
+
+    glEnd();
 }
