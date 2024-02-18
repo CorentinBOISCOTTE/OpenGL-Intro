@@ -251,17 +251,51 @@ Object::Object(float x, float y, float z, float rX, float rY, float rZ, float sX
     {
         TRS = parent->TRS * TRS;
     }
-
-    Vector4D homogeneous(0.f, 0.f, 0.f, 1.f);
-    Vector4D newPos = TRS * homogeneous;
-
-    pos = { newPos.x, newPos.y, newPos.z };
-
 }
 
 void Object::DrawCube()
 {
-    Vector4D p1 = TRS * Vector4D{ -0.5f, -0.5f, 0.5f, 1.f };
+    glLoadMatrixf(&Matrix4x4Transpose(TRS).elements[0]);
+
+    glBegin(GL_QUADS);
+    glColor3f(1.f, 1.f, 1.f);
+    glVertex3f(-0.5f, -0.5f, 0.5f);
+    glVertex3f(-0.5f, 0.5f, 0.5f);
+    glVertex3f(0.5f, 0.5f, 0.5f);
+    glVertex3f(0.5f, -0.5f, 0.5f);
+
+    glColor3f(1.f, 0.f, 0.f);
+    glVertex3f(0.5f, -0.5f, -0.5f);
+    glVertex3f(0.5f, -0.5f, 0.5f);
+    glVertex3f(0.5f, 0.5f, 0.5f);
+    glVertex3f(0.5f, 0.5f, -0.5f);
+
+    glColor3f(0.f, 0.f, 1.f);
+    glVertex3f(-0.5f, 0.5f, 0.5f);
+    glVertex3f(0.5f, 0.5f, 0.5f);
+    glVertex3f(0.5f, 0.5f, -0.5f);
+    glVertex3f(-0.5f, 0.5f, -0.5f);
+
+    glColor3f(0.f, 1.f, 0.f);
+    glVertex3f(-0.5f, -0.5f, 0.5f);
+    glVertex3f(-0.5f, -0.5f, -0.5f);
+    glVertex3f(0.5f, -0.5f, -0.5f);
+    glVertex3f(0.5f, -0.5f, 0.5f);
+
+    glColor3f(1.f, 0.6f, 0.072f);
+    glVertex3f(-0.5f, -0.5f, 0.5f);
+    glVertex3f(-0.5f, 0.5f, 0.5f);
+    glVertex3f(-0.5f, 0.5f, -0.5f);
+    glVertex3f(-0.5f, -0.5f, -0.5f);
+
+    glColor3f(1.f, 1.f, 0.f);
+    glVertex3f(-0.5f, -0.5f, -0.5f);
+    glVertex3f(-0.5f, 0.5f, -0.5f);
+    glVertex3f(0.5f, 0.5f, -0.5f);
+    glVertex3f(0.5f, -0.5f, -0.5f);
+    glEnd();
+
+    /*Vector4D p1 = TRS * Vector4D{-0.5f, -0.5f, 0.5f, 1.f};
     Vector4D p2 = TRS * Vector4D{ -0.5f, 0.5f, 0.5f, 1.f };
     Vector4D p3 = TRS * Vector4D{ 0.5f, 0.5f, 0.5f, 1.f };
     Vector4D p4 = TRS * Vector4D{ 0.5f, -0.5f, 0.5f, 1.f };
@@ -305,7 +339,8 @@ void Object::DrawCube()
     glVertex3f(p2.x, p2.y, p2.z);
     glVertex3f(p3.x, p3.y, p3.z);
     glVertex3f(p7.x, p7.y, p7.z);
-    glVertex3f(p6.x, p6.y, p6.z);
+    glVertex3f(p6.x, p6.y, p6.z);*/
+    glFlush();
 }
 
 void Object::DrawSphere(int longitudeResolution, int latitudeResolution)

@@ -21,8 +21,6 @@ class Object
 public:
     Matrix4x4 TRS;
 
-    Vector3D pos;
-
     Object(float x, float y, float z, float rX, float rY, float rZ, float sX, float sY, float sZ, Object* parent = nullptr);
     ~Object() = default;
 
